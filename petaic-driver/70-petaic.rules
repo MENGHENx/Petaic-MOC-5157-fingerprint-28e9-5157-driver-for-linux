@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: LicenseRef-Petaic-NonCommercial-GPL-3.0
+#
+# Copyright (C) 2026 FTmenghen <FTmenghen@vip.qq.com>
+#
+# This project is licensed under the Non-Commercial GPL License
+# (GPL-3.0 with a non-commercial use restriction). It is provided for
+# learning, research, testing and other non-commercial purposes only.
+#
+# You may use, copy, modify and distribute this software for
+# non-commercial purposes provided that this notice is retained and
+# derivative works are distributed under the same license. Any
+# commercial use requires prior written permission from the copyright
+# holder.
+#
+# This software is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the LICENSE
+# file for details.
+
+# Petaic MOC-5157 fingerprint sensor (28e9:5157)
+#
+# The uaccess ACL is applied by 73-seat-late.rules, so this file MUST sort
+# before 73 (it used to be installed as 99-petaic.rules, which was too late
+# and never granted /dev/bus/usb access to the logged-in user).
+SUBSYSTEM=="usb", ATTR{idVendor}=="28e9", ATTR{idProduct}=="5157", TAG+="uaccess"
