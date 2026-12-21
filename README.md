@@ -84,12 +84,10 @@ fprintd-verify
 ## 注意事项
 
 - **非商业学习/研究/测试项目。** 本项目仅供学习、研究、测试和实验等非商业
-  用途；它不是 Petaic / GDMicroelectronics 的官方驱动，也不是生产级方案。
+  用途；
 - **实验性驱动，尚未上游化。** 仅在 Petaic MOC-5157（固件 `0x080B0005`）及
-  Fedora / Arch 系环境验证；`identify` 缺少独立端到端验收，PAM/GDM 登录未验证，
-  不要将其作为唯一登录方式。
-- **不要清空芯片数据库。** 数据库可能与 Windows Hello 共用；驱动不提供
-  `DB_REMOVE_ALL`，测试时只删除自己录入的指纹。
+  Fedora / Arch 系环境验证；实验驱动，不要将其作为唯一登录方式。
+- **不要清空芯片数据库。** 数据库可能与 Windows Hello 共用；
 - **删除会让后续槽位前移。** 芯片数据库删除记录后会压缩槽位，驱动因此保存稳定的
   32 位 `tail` 来标识记录，不依赖易变的 slot。
 - **录入需要 12 次被接受的采集。** 被算法拒绝的采集会自动重试，实际按压次数会更多。
@@ -98,8 +96,7 @@ fprintd-verify
 - **udev 规则必须是 `70-petaic.rules`。** 安装为 `99-*` 会晚于 systemd 的
   `73-seat-late.rules`，普通用户拿不到 `/dev/bus/usb` 权限；修改后需重新插拔设备
   或重新登录刷新 ACL。
-- **仅支持 `28e9:5157`。** 其他 Petaic 型号、IAP/固件升级、USB autosuspend、
-  指纹唤醒以及跨睡眠保留 capture 均不支持。
+- **仅支持 `28e9:5157`。** 其他 Petaic 型号、IAP/固件升级均不支持。
 - **安装会替换系统 libfprint。** 升级或回滚时请重新安装发行版 `libfprint` 包并
   重启 `fprintd`；不要在库目录留下同 SONAME 的 `.bak` 备份。
 - 本仓库仅包含重新实现的 Linux 驱动、构建脚本、README、命令表和许可证，不包含
